@@ -1,0 +1,280 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pembroke PokeTitans//Meetup Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Pembroke PokéTitans Meetups
+X-WR-TIMEZONE:America/New_York
+X-WR-CALDESC:Upcoming Pembroke PokeTitans community meetups
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:nr5TmTbLXmGfL23MrzK6@pembrokepoketitans.com
+DTSTAMP:20260830T231731Z
+LAST-MODIFIED:20260830T231731Z
+SEQUENCE:210295051
+DTSTART:20260905T143000Z
+DTEND:20260905T160000Z
+SUMMARY:Mega Finale Raids
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Mega Raids for the finale - Mewtwo & others - see full schedule
+  on events page\n\nCampfire Meetup:\nhttps://cmpf.re/rtyLF7\n\nPembroke Po
+ kéTitans\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/rtyLF7
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:DVh8ie9lq5KmYcKdhknA@pembrokepoketitans.com
+DTSTAMP:20260830T231649Z
+LAST-MODIFIED:20260830T231649Z
+SEQUENCE:210295009
+DTSTART:20260909T220000Z
+DTEND:20260909T230000Z
+SUMMARY:Zacian Raid Hour
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Non-Crowned Form Zacian\n\nCampfire Meetup:\nhttps://cmpf.re/wD
+ AyvW\n\nPembroke PokéTitans\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/wDAyvW
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1onNZPAAOgl9Aal6tGBu@pembrokepoketitans.com
+DTSTAMP:20260907T001341Z
+LAST-MODIFIED:20260907T001341Z
+SEQUENCE:210903221
+DTSTART:20260919T190000Z
+DTEND:20260919T203000Z
+SUMMARY:Super Mega Raid Day - Starapator & Pembroke Celebrates
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Super Mega raids require a mega evolved Pokemon to break the sh
+ ield\, please come prepared.\nPembroke Celebrates event is 5-8 at the high
+  school 9/19 so I am making the meet up a bit later than normal so people 
+ can head over there after if they want to attend. Food trucks\, moonbounce
+ \, obstacle course\, local vendors\, live music and fireworks\n\nCampfire 
+ Meetup:\nhttps://cmpf.re/VykjWG\n\nPembroke PokéTitans\nhttps://pembrokep
+ oketitans.com/
+URL:https://cmpf.re/VykjWG
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:hRyEdaO2YneIyuPZBhm5@pembrokepoketitans.com
+DTSTAMP:20261013T183140Z
+LAST-MODIFIED:20261013T183140Z
+SEQUENCE:214079500
+DTSTART:20261024T183000Z
+DTEND:20261024T193000Z
+SUMMARY:Dynamax Azelf
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Best attackers (Level 3 Max Attack): G-Max Gengar\, G-Max Grimm
+ snarl\, D-Max Gengar\, D-Max Hydreigon\, D-Max Urshifu (Single Strike)\n\n
+ Best tanks (Level 3 Max Guard): D-Max Hydreigon (Dragon Breath)\, D-Max Gi
+ galith (Lock-On)\, Blissey\n\nBest healers (Level 3 Max Spirit): Blissey (
+ Pound)\, Snorlax (Lick)\n\nBattle strategy: Use a tank/healer with a 0.5s 
+ Fast Attack to quickly fill the Max Meter. During the Max phase\, swap to 
+ your attacker for Max Attacks or healer if needed. Swap back to your tank/
+ healer when the Max phase ends and repeat. Dodge targeted attacks and coll
+ ect Max Energy bubbles when possible. If all 3 Pokémon faint\, cheer to h
+ elp the remaining players.\n\nParticle prep: Save particles Thursday. On F
+ riday\, collect close to the 1\,600 daily limit and finish with as much MP
+  stored as possible. Have a 300 MP walking reward ready to claim Saturday 
+ after your first battle\, then collect Saturday’s available particles fo
+ r roughly 4–5 free Azelf battles.\n\nCampfire Meetup:\nhttps://cmpf.re/E
+ JnqnT\n\nPembroke PokéTitans\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/EJnqnT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:r7nIXjyYSmDRQ3vZRBc1@pembrokepoketitans.com
+DTSTAMP:20261014T234728Z
+LAST-MODIFIED:20261014T234728Z
+SEQUENCE:214184848
+DTSTART:20261031T180000Z
+DTEND:20261031T191500Z
+SUMMARY:Super Mega Raid Day - Candelure
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Mega-Evolved Pokémon must be used to break shields. Mega Mewtw
+ o X with Dynamic Punch+ can break 2 shields at once.\n\n5\,000 Mega Energy
+  needed for Level 4\, plan on roughly 12 raids.\n\nFree passes: 6 during e
+ vent\, 7 if you save Friday's.\n\nCampfire Meetup:\nhttps://cmpf.re/wnD5ZH
+ \n\nPembroke PokéTitans\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/wnD5ZH
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pBsakcH68TdFRbZ56V6f@pembrokepoketitans.com
+DTSTAMP:20261106T020528Z
+LAST-MODIFIED:20261106T020528Z
+SEQUENCE:216093928
+DTSTART:20261109T230000Z
+DTEND:20261110T000000Z
+SUMMARY:Raid Hour - Zacian (Energy)
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Crowned energy earned from raids.\n\nCampfire Meetup:\nhttps://
+ cmpf.re/R0EhB9\n\nPembroke PokéTitans\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/R0EhB9
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fvYsL4zGB3sTfA3LyLVd@pembrokepoketitans.com
+DTSTAMP:20261106T020619Z
+LAST-MODIFIED:20261106T020619Z
+SEQUENCE:216093979
+DTSTART:20261110T230000Z
+DTEND:20261111T000000Z
+SUMMARY:Raid Hour - Zamazenta
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Crowned energy earned from raids.\n\nCampfire Meetup:\nhttps://
+ cmpf.re/aEd7p3\n\nPembroke PokéTitans\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/aEd7p3
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:Arl3pJPKb2nXjWnAgrXY@pembrokepoketitans.com
+DTSTAMP:20261106T020739Z
+LAST-MODIFIED:20261106T020739Z
+SEQUENCE:216094059
+DTSTART:20261115T180000Z
+DTEND:20261115T191500Z
+SUMMARY:Max Battles - Duraludon
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Campfire Meetup:\nhttps://cmpf.re/zsA7M4\n\nPembroke PokéTitan
+ s\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/zsA7M4
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:JiPYIBDUamq1cVaSEie7@pembrokepoketitans.com
+DTSTAMP:20261118T020037Z
+LAST-MODIFIED:20261118T020037Z
+SEQUENCE:217130437
+DTSTART:20261118T231500Z
+DTEND:20261119T000000Z
+SUMMARY:Raid Hour - Cresselia/Darkrai
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Campfire Meetup:\nhttps://cmpf.re/cOhnBN\n\nPembroke PokéTitan
+ s\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/cOhnBN
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:DBhOFoKMykMlLHQByXTa@pembrokepoketitans.com
+DTSTAMP:20261106T020858Z
+LAST-MODIFIED:20261106T020858Z
+SEQUENCE:216094138
+DTSTART:20261121T173000Z
+DTEND:20261121T190000Z
+SUMMARY:Eternatus Returns
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Earn eternatus candy!\n\nCampfire Meetup:\nhttps://cmpf.re/ImJc
+ 7Z\n\nPembroke PokéTitans\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/ImJc7Z
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:YjXhnmoq0y6txUFqtgjF@pembrokepoketitans.com
+DTSTAMP:20261119T011749Z
+LAST-MODIFIED:20261119T011749Z
+SEQUENCE:217214269
+DTSTART:20261125T230000Z
+DTEND:20261126T000000Z
+SUMMARY:Raid Hour - Deoxys
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Campfire Meetup:\nhttps://cmpf.re/u3bGj7\n\nPembroke PokéTitan
+ s\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/u3bGj7
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pgRtA7xyPj1b5TgX6ZV6@pembrokepoketitans.com
+DTSTAMP:20261115T013710Z
+LAST-MODIFIED:20261115T013710Z
+SEQUENCE:216869830
+DTSTART:20261128T190000Z
+DTEND:20261128T203000Z
+SUMMARY:Super Mega Raid Day - Clefable
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Super Mega Raids require a mega evolved Pokemon to break shield
+ s\, come prepared\n\nCampfire Meetup:\nhttps://cmpf.re/yAoZoI\n\nPembroke 
+ PokéTitans\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/yAoZoI
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:q28Jqg4C4uJzqReZn8EJ@pembrokepoketitans.com
+DTSTAMP:20261126T005548Z
+LAST-MODIFIED:20261126T005548Z
+SEQUENCE:217817748
+DTSTART:20261202T230000Z
+DTEND:20261203T000000Z
+SUMMARY:Raid Hour - Regidrago
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Weaknesses: Dragon\, Ice & Fairy\n\nBest counters:\n\n* Mega: R
+ ayquaza\, Garchomp\, Gardevoir\n* Shadow: Garchomp\, Salamence\, Dragonite
+ \n* Other: Eternatus\, Black Kyurem\n\nHundo CP: 1699 / 2124 (Windy weathe
+ r boosted)\n\nShiny available\n\nCampfire Meetup:\nhttps://cmpf.re/Swp57H\
+ n\nPembroke PokéTitans\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/Swp57H
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:48P0Wc3268g6L8zd1aq2@pembrokepoketitans.com
+DTSTAMP:20261126T005519Z
+LAST-MODIFIED:20261126T005519Z
+SEQUENCE:217817719
+DTSTART:20261205T190000Z
+DTEND:20261205T201500Z
+SUMMARY:Max Battle Day - GMax Inteleon
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Campfire Meetup:\nhttps://cmpf.re/lpMdGF\n\nPembroke PokéTitan
+ s\nhttps://pembrokepoketitans.com/
+URL:https://cmpf.re/lpMdGF
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:yVvkuTBzvyd4gvLtIrr6@pembrokepoketitans.com
+DTSTAMP:20261125T185054Z
+LAST-MODIFIED:20261125T185054Z
+SEQUENCE:217795854
+DTSTART:20261209T231500Z
+DTEND:20261210T000000Z
+SUMMARY:Raid Hour - Ho-oh
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Weaknesses: Rock (2×)\, Water & Electric\n\nBest counters:\n\n
+ * Mega: Diancie\, Tyranitar\, Aerodactyl\n* Shadow: Rhyperior\, Tyrantrum\
+ , Rampardos\n* Other: Rhyperior\, Tyrantrum\n\nHundo CP: 2207 / 2759 (Sunn
+ y or Windy weather boosted)\n\nShiny available\n\nPembroke PokéTitans\nht
+ tps://pembrokepoketitans.com/
+URL:https://pembrokepoketitans.com/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:DXTPoVQoG5D3iCLyiicG@pembrokepoketitans.com
+DTSTAMP:20261125T185249Z
+LAST-MODIFIED:20261125T185249Z
+SEQUENCE:217795969
+DTSTART:20261216T231500Z
+DTEND:20261217T000000Z
+SUMMARY:Raid Hour - Lugia
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Weaknesses: Rock\, Electric\, Ice\, Ghost & Dark\n\nBest counte
+ rs:\n\n* Mega: Mewtwo Y\, Tyranitar\, Gengar\n* Shadow: Thundurus (Therian
+ )\, Darkrai\, Tyranitar\n* Other: Dawn Wings Necrozma\, Black Kyurem\n\nHu
+ ndo CP: 2115 / 2645 (Windy weather boosted)\n\nShiny available\n\nPembroke
+  PokéTitans\nhttps://pembrokepoketitans.com/
+URL:https://pembrokepoketitans.com/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6lDInT9DOr5ZsHSTH4FP@pembrokepoketitans.com
+DTSTAMP:20261128T123811Z
+LAST-MODIFIED:20261128T123811Z
+SEQUENCE:218032691
+DTSTART:20261219T190000Z
+DTEND:20261219T203000Z
+SUMMARY:Raid Day - TBD
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Raid boss TBD\n\nPembroke PokéTitans\nhttps://pembrokepoketita
+ ns.com/
+URL:https://pembrokepoketitans.com/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
