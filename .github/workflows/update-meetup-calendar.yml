@@ -1,0 +1,127 @@
+name: Sync PokéTitans Meetup Calendar
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: poketitans-calendar-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      FEED_URL: https://poketitans-calendar.xspacebarx.workers.dev/meetups.ics
+      PUBLIC_URL: https://pembrokepoketitans.com/meetups.ics
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Confirm existing Pages publishing source
+        shell: bash
+        run: |
+          set -euo pipefail
+          source=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '[.build_type,.source.branch,.source.path] | join("|")')
+          if [[ "$source" != 'legacy|main|/' ]]; then
+            echo "::error::Expected GitHub Pages to publish from main / (root). Current source: $source. No settings were changed."
+            exit 1
+          fi
+
+      - name: Download and validate calendar
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 3 \
+            --connect-timeout 15 --max-time 60 "$FEED_URL" \
+            --output "$RUNNER_TEMP/meetups.ics"
+          python3 - "$RUNNER_TEMP/meetups.ics" <<'PY'
+          import sys, re
+          from pathlib import Path
+          from datetime import datetime
+          raw = Path(sys.argv[1]).read_bytes()
+          if not raw or len(raw) > 10 * 1024 * 1024:
+              raise SystemExit('Calendar is empty or unexpectedly large')
+          lines = re.sub(r'\r?\n[ \t]', '', raw.decode('utf-8')).splitlines()
+          if not lines or lines[0] != 'BEGIN:VCALENDAR' or lines[-1] != 'END:VCALENDAR' or 'VERSION:2.0' not in lines:
+              raise SystemExit('Invalid calendar envelope')
+          events = []
+          event = None
+          for line in lines[1:-1]:
+              if line == 'BEGIN:VEVENT':
+                  if event is not None:
+                      raise SystemExit('Nested event')
+                  event = {}
+              elif line == 'END:VEVENT':
+                  if event is None:
+                      raise SystemExit('Unmatched event ending')
+                  for key in ('UID', 'DTSTAMP', 'DTSTART', 'DTEND', 'SUMMARY'):
+                      if not event.get(key):
+                          raise SystemExit(f'Missing event field: {key}')
+                  start = datetime.strptime(event['DTSTART'], '%Y%m%dT%H%M%SZ')
+                  end = datetime.strptime(event['DTEND'], '%Y%m%dT%H%M%SZ')
+                  datetime.strptime(event['DTSTAMP'], '%Y%m%dT%H%M%SZ')
+                  if end <= start:
+                      raise SystemExit('Invalid event duration')
+                  events.append(event['UID'])
+                  event = None
+              elif line.startswith(('BEGIN:', 'END:')):
+                  raise SystemExit('Unexpected calendar component')
+              elif event is not None:
+                  key, sep, value = line.partition(':')
+                  if not sep:
+                      raise SystemExit('Malformed event property')
+                  event[key.split(';')[0]] = value
+          if event is not None or len(events) != len(set(events)):
+              raise SystemExit('Unclosed event or duplicate UID')
+          print(f'Validated {len(events)} meetup events.')
+          PY
+
+      - name: Commit calendar only if changed
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Avoid Git line-ending conversion of the iCalendar file.
+          git config core.autocrlf false
+          cp "$RUNNER_TEMP/meetups.ics" meetups.ics
+          git add -- meetups.ics
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'Calendar unchanged.'
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update PokéTitans meetup calendar' -- meetups.ics
+            # Rebase if another workflow or manual site edit has pushed since checkout.
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Request Pages build if required
+        shell: bash
+        env:
+          CALENDAR_CHANGED: ${{ steps.commit.outputs.changed }}
+        run: |
+          set -euo pipefail
+          if [[ "$CALENDAR_CHANGED" == 'false' ]] && \
+            curl --fail --silent --show-error --location --connect-timeout 10 --max-time 30 \
+              -H 'Cache-Control: no-cache' "$PUBLIC_URL" --output "$RUNNER_TEMP/live-meetups.ics" && \
+            cmp -s "$RUNNER_TEMP/meetups.ics" "$RUNNER_TEMP/live-meetups.ics"; then
+            echo 'The published calendar is already current.'
+            exit 0
+          fi
+          # GITHUB_TOKEN pushes alone do not trigger a branch-based Pages build.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+          echo 'Requested GitHub Pages rebuild. Check Pages deployment status before switching links.'
