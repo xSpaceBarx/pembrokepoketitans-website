@@ -231,11 +231,11 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:yVvkuTBzvyd4gvLtIrr6@pembrokepoketitans.com
-DTSTAMP:20261125T185054Z
-LAST-MODIFIED:20261125T185054Z
-SEQUENCE:217795854
-DTSTART:20261209T231500Z
-DTEND:20261210T000000Z
+DTSTAMP:20261128T205434Z
+LAST-MODIFIED:20261128T205434Z
+SEQUENCE:218062474
+DTSTART:20261216T231500Z
+DTEND:20261217T000000Z
 SUMMARY:Raid Hour - Ho-oh
 LOCATION:Pembroke Historical Society Museum
 DESCRIPTION:Weaknesses: Rock (2×)\, Water & Electric\n\nBest counters:\n\n
@@ -243,23 +243,6 @@ DESCRIPTION:Weaknesses: Rock (2×)\, Water & Electric\n\nBest counters:\n\n
  , Rampardos\n* Other: Rhyperior\, Tyrantrum\n\nHundo CP: 2207 / 2759 (Sunn
  y or Windy weather boosted)\n\nShiny available\n\nPembroke PokéTitans\nht
  tps://pembrokepoketitans.com/
-URL:https://pembrokepoketitans.com/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:DXTPoVQoG5D3iCLyiicG@pembrokepoketitans.com
-DTSTAMP:20261125T185249Z
-LAST-MODIFIED:20261125T185249Z
-SEQUENCE:217795969
-DTSTART:20261216T231500Z
-DTEND:20261217T000000Z
-SUMMARY:Raid Hour - Lugia
-LOCATION:Pembroke Historical Society Museum
-DESCRIPTION:Weaknesses: Rock\, Electric\, Ice\, Ghost & Dark\n\nBest counte
- rs:\n\n* Mega: Mewtwo Y\, Tyranitar\, Gengar\n* Shadow: Thundurus (Therian
- )\, Darkrai\, Tyranitar\n* Other: Dawn Wings Necrozma\, Black Kyurem\n\nHu
- ndo CP: 2115 / 2645 (Windy weather boosted)\n\nShiny available\n\nPembroke
-  PokéTitans\nhttps://pembrokepoketitans.com/
 URL:https://pembrokepoketitans.com/
 STATUS:CONFIRMED
 END:VEVENT
@@ -274,6 +257,23 @@ SUMMARY:Raid Day - TBD
 LOCATION:Pembroke Historical Society Museum
 DESCRIPTION:Raid boss TBD\n\nPembroke PokéTitans\nhttps://pembrokepoketita
  ns.com/
+URL:https://pembrokepoketitans.com/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:DXTPoVQoG5D3iCLyiicG@pembrokepoketitans.com
+DTSTAMP:20261128T205442Z
+LAST-MODIFIED:20261128T205442Z
+SEQUENCE:218062482
+DTSTART:20261223T231500Z
+DTEND:20261224T000000Z
+SUMMARY:Raid Hour - Lugia
+LOCATION:Pembroke Historical Society Museum
+DESCRIPTION:Weaknesses: Rock\, Electric\, Ice\, Ghost & Dark\n\nBest counte
+ rs:\n\n* Mega: Mewtwo Y\, Tyranitar\, Gengar\n* Shadow: Thundurus (Therian
+ )\, Darkrai\, Tyranitar\n* Other: Dawn Wings Necrozma\, Black Kyurem\n\nHu
+ ndo CP: 2115 / 2645 (Windy weather boosted)\n\nShiny available\n\nPembroke
+  PokéTitans\nhttps://pembrokepoketitans.com/
 URL:https://pembrokepoketitans.com/
 STATUS:CONFIRMED
 END:VEVENT
