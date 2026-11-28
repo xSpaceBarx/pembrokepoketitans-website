@@ -952,6 +952,81 @@ Loading next event...
         </div>
 </div>
 </section>
+   <!-- PokéTitans live meetup calendar: paste before the existing Trainer Tools section. -->
+<style id="poketitans-meetup-calendar-style">
+#meetup-calendar{width:92%;max-width:1200px;margin:0 auto 30px;box-sizing:border-box;padding:20px 24px;background:#153a5b;color:#fff;border-radius:14px;text-align:center}
+#meetup-calendar h2{color:#fff;margin:0 0 8px;font-size:1.4rem;line-height:1.25}
+#meetup-calendar p{color:#fff;margin:0 auto 12px;line-height:1.5;font-size:.94rem;max-width:720px}
+#meetup-calendar .calendar-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:960px;margin:14px auto}
+#meetup-calendar .calendar-option{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #f57c00;border-radius:8px;background:#f57c00;color:#152b40;font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer;line-height:1.25;text-align:center}
+#meetup-calendar .calendar-option:hover{background:#ff9b32}
+#meetup-calendar .calendar-option:focus-visible,#meetup-calendar summary:focus-visible,#meetup-calendar input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#meetup-calendar details{max-width:720px;margin:10px auto 0;text-align:left;color:#fff;font-size:.85rem}
+#meetup-calendar summary{cursor:pointer;min-height:32px;text-align:center;text-decoration:underline;text-underline-offset:3px}
+#meetup-calendar .calendar-help{background:rgba(255,255,255,.09);padding:12px;border-radius:8px;line-height:1.55}
+#meetup-calendar .calendar-help p{font-size:.85rem;text-align:left;margin:0 0 10px}
+#meetup-calendar .calendar-url{display:block;width:100%;min-width:0;min-height:42px;box-sizing:border-box;padding:9px 10px;font-size:16px;background:#fff;color:#153a5b;border:1px solid #ddd;border-radius:6px}
+#meetup-calendar .calendar-status{font-size:.82rem;margin:0;min-height:0}
+#meetup-calendar .calendar-status:empty{display:none}
+#meetup-calendar .calendar-note{font-size:.78rem;opacity:.9;margin:0}
+@media(max-width:768px){#meetup-calendar{padding:17px 14px;margin-bottom:22px}#meetup-calendar h2{font-size:1.2rem}#meetup-calendar p{font-size:.85rem}#meetup-calendar .calendar-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#meetup-calendar .calendar-option{font-size:.8rem;padding:9px 6px}}
+</style>
+<section id="meetup-calendar" aria-labelledby="meetup-calendar-title">
+  <h2 id="meetup-calendar-title">Never Miss a Meetup</h2>
+  <p>Subscribe once to automatically receive upcoming PokéTitans meetups and updates in your calendar.</p>
+  <div class="calendar-options">
+    <a class="calendar-option" data-calendar-provider="apple" href="webcal://poketitans-calendar.xspacebarx.workers.dev/meetups.ics">Apple Calendar</a>
+    <a class="calendar-option" data-calendar-provider="google" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+    <a class="calendar-option" data-calendar-provider="outlook" href="https://outlook.live.com/calendar/" target="_blank" rel="noopener noreferrer">Outlook</a>
+    <button class="calendar-option" type="button" id="copy-meetup-calendar-url">Copy Calendar Link</button>
+  </div>
+  <p id="meetup-calendar-status" class="calendar-status" role="status" aria-live="polite"></p>
+  <details id="meetup-calendar-help">
+    <summary>Subscription instructions</summary>
+    <div class="calendar-help">
+      <p><strong>Apple:</strong> Tap Apple Calendar and confirm the subscription. Alternatively, in Calendar, add a subscription calendar using the address below.</p>
+      <p><strong>Google:</strong> Copy the calendar link, then open Google Calendar on a computer and choose Other calendars &rarr; From URL. Paste the link and select Add calendar. It will sync to your phone.</p>
+      <p><strong>Outlook:</strong> Copy the link, open Outlook Calendar on the web, then choose Add calendar &rarr; Subscribe from web. Paste the link and save.</p>
+      <label for="meetup-calendar-url">Calendar subscription address</label>
+      <input class="calendar-url" id="meetup-calendar-url" type="url" readonly value="https://poketitans-calendar.xspacebarx.workers.dev/meetups.ics" aria-label="Calendar subscription address">
+    </div>
+  </details>
+  <p class="calendar-note">Calendar updates depend on your calendar app. Use Campfire or PokéTitans alerts for last-minute changes.</p>
+</section>
+<script id="poketitans-meetup-calendar-behavior">
+(() => {
+    const root = document.getElementById('meetup-calendar');
+    if (!root || root.dataset.initialized) return;
+    root.dataset.initialized = 'true';
+    const help = document.getElementById('meetup-calendar-help');
+    const input = document.getElementById('meetup-calendar-url');
+    const status = document.getElementById('meetup-calendar-status');
+    const copy = document.getElementById('copy-meetup-calendar-url');
+    function track(provider) {
+        try { window.PokeTitansAnalytics?.track('calendar_subscription_click', {provider, placement:'homepage_meetups'}); } catch (_) {}
+    }
+    root.querySelectorAll('[data-calendar-provider]').forEach(link => {
+        link.addEventListener('click', () => {
+            const provider = link.dataset.calendarProvider;
+            track(provider);
+            if (provider !== 'apple') help.open = true;
+        });
+    });
+    copy.addEventListener('click', async () => {
+        track('copy_link');
+        try {
+            if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+            await navigator.clipboard.writeText(input.value);
+            status.textContent = 'Calendar link copied. Paste it into your calendar app’s subscription settings.';
+        } catch (_) {
+            help.open = true;
+            input.focus();
+            input.select();
+            status.textContent = 'Select and copy the calendar address shown below.';
+        }
+    });
+})();
+</script>
 <section aria-labelledby="trainer-tools-title" class="home-tools-section" id="trainer-tools">
 <div class="container">
 <div class="home-tools-heading">
