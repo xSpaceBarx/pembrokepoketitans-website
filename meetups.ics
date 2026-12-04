@@ -8,21 +8,6 @@ X-WR-CALDESC:Upcoming Pembroke PokeTitans community meetups
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:nr5TmTbLXmGfL23MrzK6@pembrokepoketitans.com
-DTSTAMP:20260830T231731Z
-LAST-MODIFIED:20260830T231731Z
-SEQUENCE:210295051
-DTSTART:20260905T143000Z
-DTEND:20260905T160000Z
-SUMMARY:Mega Finale Raids
-LOCATION:Pembroke Historical Society Museum
-DESCRIPTION:Mega Raids for the finale - Mewtwo & others - see full schedule
-  on events page\n\nCampfire Meetup:\nhttps://cmpf.re/rtyLF7\n\nPembroke Po
- kéTitans\nhttps://pembrokepoketitans.com/
-URL:https://cmpf.re/rtyLF7
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:DVh8ie9lq5KmYcKdhknA@pembrokepoketitans.com
 DTSTAMP:20260830T231649Z
 LAST-MODIFIED:20260830T231649Z
