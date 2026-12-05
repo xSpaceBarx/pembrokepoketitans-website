@@ -4,7 +4,7 @@ const fs = require("fs");
 (async () => {
 
     const response = await axios.get(
-        "https://api.rss2json.com/v1/api.json?rss_url=https://pokemongohub.net/feed"
+        "https://api.rss2json.com/v1/api.json?rss_url=https://pokemongohub.net/feed/"
     );
 
     const news = response.data.items
