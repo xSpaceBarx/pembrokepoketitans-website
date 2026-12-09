@@ -8,20 +8,6 @@ X-WR-CALDESC:Upcoming Pembroke PokeTitans community meetups
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:DVh8ie9lq5KmYcKdhknA@pembrokepoketitans.com
-DTSTAMP:20260830T231649Z
-LAST-MODIFIED:20260830T231649Z
-SEQUENCE:210295009
-DTSTART:20260909T220000Z
-DTEND:20260909T230000Z
-SUMMARY:Zacian Raid Hour
-LOCATION:Pembroke Historical Society Museum
-DESCRIPTION:Non-Crowned Form Zacian\n\nCampfire Meetup:\nhttps://cmpf.re/wD
- AyvW\n\nPembroke PokéTitans\nhttps://pembrokepoketitans.com/
-URL:https://cmpf.re/wDAyvW
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:1onNZPAAOgl9Aal6tGBu@pembrokepoketitans.com
 DTSTAMP:20260907T001341Z
 LAST-MODIFIED:20260907T001341Z
