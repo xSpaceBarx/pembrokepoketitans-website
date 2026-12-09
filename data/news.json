@@ -1,6 +1,13 @@
 {
   "news": [
     {
+      "title": "LAIC 2026: My Experience",
+      "link": "https://pokemongohub.net/post/story/laic-2026-my-experience/",
+      "date": "2026-12-08 11:35:04",
+      "description": "LAIC 2026: My Journey to Brazil Travelling across the world to compete in a tournament is not something you get to do every day. However, th...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
       "title": "Pokémon GO Increases Guaranteed Lucky Trade Limit to 55, Adds 2021 Pokémon",
       "link": "https://pokemongohub.net/post/news/pokemon-go-increases-guaranteed-lucky-trade-limit-to-55-adds-2021-pokemon/",
       "date": "2026-12-07 19:31:48",
@@ -33,13 +40,6 @@
       "link": "https://pokemongohub.net/post/guide/rillaboom-raid-guide/",
       "date": "2026-12-07 08:19:32",
       "description": "Rillaboom is a Tier 3 Raid boss in Pokémon GO. It can be caught with the following CP values: 1817 CP to 1899 CP without a weather boost 227...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "This Week in Pokémon GO (December 7–13, 2026): Community Day Weekend and Pokémon Champions Raids",
-      "link": "https://pokemongohub.net/post/news/this-week-in-pokemon-go-december-7-13-2026/",
-      "date": "2026-12-06 06:40:11",
-      "description": "The Pokémon Champions Celebration begins Tuesday, December 8, bringing back several raid bosses and giving Trainers a chance to catch them w...",
       "image": "assets/images/resources/gohub-placeholder.png"
     }
   ]
