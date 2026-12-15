@@ -1,6 +1,20 @@
 {
   "news": [
     {
+      "title": "Pokémon GO January 2027 Events",
+      "link": "https://pokemongohub.net/post/event/pokemon-go-january-2027-events/",
+      "date": "2026-12-14 21:21:31",
+      "description": "The Pokémon GO January 2027 events schedule is here! We’re kicking off the second month of Daydream Destinations with Treecko Community Day ...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
+      "title": "Treecko Community Day Classic (January 2027)",
+      "link": "https://pokemongohub.net/post/event/treecko-community-day-classic-january-2027/",
+      "date": "2026-12-14 09:22:07",
+      "description": "Pokémon GO January 2027 Community Day Classic features Treecko, the Wood Gecko Pokémon! It returns with its exclusive move, Frenzy Plant, fo...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
       "title": "This Week in Pokémon GO: December 14–20, 2026 (Armored Mewtwo and Clone Pokémon Return!)",
       "link": "https://pokemongohub.net/post/news/this-week-in-pokemon-go-december-14-20-2026-armored-mewtwo-and-clone-pokemon-return/",
       "date": "2026-12-13 16:34:52",
@@ -26,20 +40,6 @@
       "link": "https://pokemongohub.net/post/event/minior-showers-geminids-december-2026/",
       "date": "2026-12-11 08:35:09",
       "description": "Minior Showers brings with it the different core forms of Minior, and is a series of events timed to coincide with real-world meteor showers...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "Pokémon Sleep: Good Sleep Day (December 2026)",
-      "link": "https://pokemongohub.net/post/sleep/pokemon-sleep-good-sleep-day-december-2026/",
-      "date": "2026-12-11 08:34:29",
-      "description": "The next Good Sleep Day event has been announced, for December 2026! This is the forty second Good Sleep Day event, and the twelfth of 2026....",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "Pokémon Fossil Museum in Gwangju (Korea Exclusive Event)",
-      "link": "https://pokemongohub.net/post/event/pokemon-fossil-museum-in-gwangju-korea-exclusive-event/",
-      "date": "2026-12-11 08:10:45",
-      "description": "Trainers in Korea, buckle up for a unique experience at the exhibition held at the Gwangju National Science Museum, where you can compare va...",
       "image": "assets/images/resources/gohub-placeholder.png"
     }
   ]
