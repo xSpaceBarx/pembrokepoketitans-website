@@ -1,6 +1,27 @@
 {
   "news": [
     {
+      "title": "TCG Pocket Legend of the Silver Ocean: All Themed Collection and Secret Missions",
+      "link": "https://pokemongohub.net/post/tcg-pocket/tcg-pocket-legend-of-the-silver-ocean-all-themed-collection-and-secret-missions/",
+      "date": "2026-12-16 04:27:57",
+      "description": "The final Pokémon TCG Pocket set of 2026, Legend of the Silver Ocean, is here with an action-packed meta, jaw-dropping artwork, and popular ...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
+      "title": "Winter Marathon: Warming Up",
+      "link": "https://pokemongohub.net/post/event/winter-marathon-warming-up/",
+      "date": "2026-12-15 21:43:28",
+      "description": "Winter Marathon: Warming Up runs from Tuesday, January 5, at 10:00 a.m. to Monday, January 11, 2027, at 8:00 p.m. local time. The event intr...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
+      "title": "Charcadet Community Day (January 2027)",
+      "link": "https://pokemongohub.net/post/event/charcadet-community-day-january-2027/",
+      "date": "2026-12-15 18:02:46",
+      "description": "The January 2027 Community Day features Charcadet, the Fire Child Pokémon! Join the event on Saturday, January 16, 2027, from 2:00 p.m. to 5...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
       "title": "Daydream Destinations: Choose Your Path Timed Research",
       "link": "https://pokemongohub.net/post/research/daydream-destinations-choose-your-path-timed-research/",
       "date": "2026-12-15 08:00:40",
@@ -19,27 +40,6 @@
       "link": "https://pokemongohub.net/post/event/treecko-community-day-classic-january-2027/",
       "date": "2026-12-14 09:22:07",
       "description": "Pokémon GO January 2027 Community Day Classic features Treecko, the Wood Gecko Pokémon! It returns with its exclusive move, Frenzy Plant, fo...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "This Week in Pokémon GO: December 14–20, 2026 (Armored Mewtwo and Clone Pokémon Return!)",
-      "link": "https://pokemongohub.net/post/news/this-week-in-pokemon-go-december-14-20-2026-armored-mewtwo-and-clone-pokemon-return/",
-      "date": "2026-12-13 16:34:52",
-      "description": "Armored Mewtwo is back in Pokémon GO this Saturday, December 19! You’ve got three hours to raid it, from 2:00 to 5:00 p.m. local time. If yo...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "Pokémon GO December 2026 Community Day PvE Tier List",
-      "link": "https://pokemongohub.net/post/meta/december-2026-community-day-pve-tier-list/",
-      "date": "2026-12-12 05:00:39",
-      "description": "Greetings Trainers! The December Community Day recap brings back every Pokémon featured in the 2026 Community Days. Evolving the featured li...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "Pokémon GO December 2026 Community Day",
-      "link": "https://pokemongohub.net/post/event/pokemon-go-december-2026-community-day/",
-      "date": "2026-12-12 05:00:06",
-      "description": "Pokémon GO December 2026 Community Day takes place Saturday, December 12, and Sunday, December 13, 2026, from 2:00 p.m. to 5:00 p.m. local t...",
       "image": "assets/images/resources/gohub-placeholder.png"
     }
   ]
