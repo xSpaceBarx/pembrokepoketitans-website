@@ -1,6 +1,13 @@
 {
   "news": [
     {
+      "title": "Gigantamax Inteleon Special Max Battle Event (GMT+8 to GMT+14 Only)",
+      "link": "https://pokemongohub.net/post/event/gigantamax-inteleon-special-max-battle-event/",
+      "date": "2026-12-18 01:41:07",
+      "description": "To compensate for the technical issues that occurred during the original event, Scopely is holding a special Gigantamax Inteleon Max Battle ...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
       "title": "Super Mega Froslass Raid Day",
       "link": "https://pokemongohub.net/post/event/super-mega-froslass-raid-day/",
       "date": "2026-12-17 18:02:51",
@@ -9,7 +16,7 @@
     },
     {
       "title": "TCG Pocket Legend of the Silver Ocean ex Card Analysis",
-      "link": "https://pokemongohub.net/post/tcg-pocket/daydream-destinations-choose-your-path-timed-research-tasks-rewards/",
+      "link": "https://pokemongohub.net/post/tcg-pocket/legend-of-the-silver-ocean-ex-card-analysis/",
       "date": "2026-12-17 14:20:44",
       "description": "As 2026 wraps up, Pokémon TCG Pocket players have a new mini expansion titled Legend of the Silver Ocean making noise in the meta. With a bu...",
       "image": "assets/images/resources/gohub-placeholder.png"
@@ -33,13 +40,6 @@
       "link": "https://pokemongohub.net/post/tips-and-tricks/bergmite-spotlight-hour-last-minute-guide-december-2026/",
       "date": "2026-12-16 13:11:59",
       "description": "Pokémon Spotlight Hour will feature a different Pokémon and a special bonus for one hour at 6:00 p.m. local time on Thursday during the mont...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "Pokémon Sleep: New Year 2027 Event",
-      "link": "https://pokemongohub.net/post/sleep/pokemon-sleep-new-year-2027-event/",
-      "date": "2026-12-16 09:09:57",
-      "description": "The 2027 New Year event is coming in Pokémon Sleep, with a focus on celebrating all the Pokémon who were added to Pokémon Sleep throughout 2...",
       "image": "assets/images/resources/gohub-placeholder.png"
     }
   ]
