@@ -8,25 +8,6 @@ X-WR-CALDESC:Upcoming Pembroke PokeTitans community meetups
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:1onNZPAAOgl9Aal6tGBu@pembrokepoketitans.com
-DTSTAMP:20260907T001341Z
-LAST-MODIFIED:20260907T001341Z
-SEQUENCE:210903221
-DTSTART:20260919T190000Z
-DTEND:20260919T203000Z
-SUMMARY:Super Mega Raid Day - Starapator & Pembroke Celebrates
-LOCATION:Pembroke Historical Society Museum
-DESCRIPTION:Super Mega raids require a mega evolved Pokemon to break the sh
- ield\, please come prepared.\nPembroke Celebrates event is 5-8 at the high
-  school 9/19 so I am making the meet up a bit later than normal so people 
- can head over there after if they want to attend. Food trucks\, moonbounce
- \, obstacle course\, local vendors\, live music and fireworks\n\nCampfire 
- Meetup:\nhttps://cmpf.re/VykjWG\n\nPembroke PokéTitans\nhttps://pembrokep
- oketitans.com/
-URL:https://cmpf.re/VykjWG
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:hRyEdaO2YneIyuPZBhm5@pembrokepoketitans.com
 DTSTAMP:20261013T183140Z
 LAST-MODIFIED:20261013T183140Z
