@@ -1,6 +1,27 @@
 {
   "news": [
     {
+      "title": "Scopely reveals how Silvally’s Adventure Effect works",
+      "link": "https://pokemongohub.net/post/news/pokemon-go-tour-alola-type-null-silvally-memory-shards/",
+      "date": "2026-12-19 00:00:39",
+      "description": "In its latest official announcement for Pokémon GO Tour: Alola, Scopely has confirmed that Silvally’s signature move, Multi-Attack, will hav...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
+      "title": "Clone Special Raid Day 2026 (Armored Mewtwo from 2 to 5 PM)",
+      "link": "https://pokemongohub.net/post/event/clone-special-raid-day-2026/",
+      "date": "2026-12-18 22:00:59",
+      "description": "Clone Pikachu, Clone Venusaur, Clone Charizard, and Clone Blastoise return to Pokémon GO on Saturday, December 19, 2026, for Clone Special R...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
+      "title": "Gone Fishing Event: Wishiwashi and Shiny Tatsugiri Debut!",
+      "link": "https://pokemongohub.net/post/event/gone-fishing-january-2027/",
+      "date": "2026-12-18 21:00:37",
+      "description": "Wishiwashi makes its Pokémon GO debut in Party Play encounters during the Gone Fishing event! For the first time, you’ll also have a chance ...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
       "title": "GO Pass January 2027: Reshiram and the Lucky Trinket Return!",
       "link": "https://pokemongohub.net/post/guide/pokemon-go-january-2027-go-pass/",
       "date": "2026-12-18 17:55:56",
@@ -19,27 +40,6 @@
       "link": "https://pokemongohub.net/post/event/super-mega-froslass-raid-day/",
       "date": "2026-12-17 18:02:51",
       "description": "Mega Froslass debuts during Froslass Super Mega Raid Day on Saturday, January 9, 2027, from 2:00 p.m. to 5:00 p.m. local time. Mega Frolass ...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "TCG Pocket Legend of the Silver Ocean ex Card Analysis",
-      "link": "https://pokemongohub.net/post/tcg-pocket/legend-of-the-silver-ocean-ex-card-analysis/",
-      "date": "2026-12-17 14:20:44",
-      "description": "As 2026 wraps up, Pokémon TCG Pocket players have a new mini expansion titled Legend of the Silver Ocean making noise in the meta. With a bu...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "Pokémon News This Week: Shiny Yveltal, Bear Walker Skateboards, Mystery Gifts, Plushies and More",
-      "link": "https://pokemongohub.net/post/news/pokemon-news-this-week-shiny-yveltal-bear-walker-skateboards-mystery-gifts-plushies-and-more/",
-      "date": "2026-12-17 08:52:08",
-      "description": "The holiday season is in full swing, and the Pokémon news just keeps on coming! From Shiny Yveltal mystery gift in Legends: Z-A, to new plus...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "EA’s CEO Takes Charge of Pokémon GO’s Parent Group as Scopely and EA Unite",
-      "link": "https://pokemongohub.net/post/news/eas-ceo-takes-charge-of-pokemon-gos-parent-group-as-scopely-and-ea-unite/",
-      "date": "2026-12-16 17:49:38",
-      "description": "Saudi Arabia’s Public Investment Fund (PIF) has announced the formation of Savvy Entertainment, a new gaming and entertainment group that in...",
       "image": "assets/images/resources/gohub-placeholder.png"
     }
   ]
