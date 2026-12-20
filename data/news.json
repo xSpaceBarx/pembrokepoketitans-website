@@ -1,6 +1,20 @@
 {
   "news": [
     {
+      "title": "This Week in Pokémon GO: December 21–27, 2026",
+      "link": "https://pokemongohub.net/post/event/this-week-in-pokemon-go-december-21-27-2026/",
+      "date": "2026-12-20 11:01:16",
+      "description": "Happy holidays, Trainers! If you’re hoping to hatch a Shiny Chingling this Saturday, start clearing out your Egg storage on Tuesday. Once yo...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
+      "title": "Dynamax Alolan Sandshrew Max Monday: Event Guide",
+      "link": "https://pokemongohub.net/post/news/dynamax-alolan-sandshrew-max-monday-event-guide/",
+      "date": "2026-12-20 10:02:02",
+      "description": "Alolan Sandshrew Max Monday takes place on Monday, December 21, 2026, from 6:00 a.m. to 7:00 p.m. local time, when Sandshrew will be appeari...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
       "title": "TCG Pocket Legend of the Silver Ocean Emblem Event",
       "link": "https://pokemongohub.net/post/tcg-pocket/tcg-pocket-legend-of-the-silver-ocean-emblem-event/",
       "date": "2026-12-19 18:58:36",
@@ -26,20 +40,6 @@
       "link": "https://pokemongohub.net/post/event/gone-fishing-january-2027/",
       "date": "2026-12-18 21:00:37",
       "description": "Wishiwashi makes its Pokémon GO debut in Party Play encounters during the Gone Fishing event! For the first time, you’ll also have a chance ...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "GO Pass January 2027: Reshiram and the Lucky Trinket Return!",
-      "link": "https://pokemongohub.net/post/guide/pokemon-go-january-2027-go-pass/",
-      "date": "2026-12-18 17:55:56",
-      "description": "You can encounter Reshiram for free in Pokémon GO’s January 2027 GO Pass, and if you’re lucky, it can be Shiny! The Lucky Trinket also retur...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "Gigantamax Inteleon Special Max Battle Event (GMT+8 to GMT+14 Only)",
-      "link": "https://pokemongohub.net/post/event/gigantamax-inteleon-special-max-battle-event/",
-      "date": "2026-12-18 01:41:07",
-      "description": "To compensate for the technical issues that occurred during the original event, Scopely is holding a special Gigantamax Inteleon Max Battle ...",
       "image": "assets/images/resources/gohub-placeholder.png"
     }
   ]
