@@ -1482,12 +1482,154 @@ function renderGraphicStatuses() {
    GRAPHIC EDITOR
 ============================ */
 
+// V11. Keep the admin enhancements scoped to the existing graphics manager.
+let savingGraphic = false;
+const hasCycle = type => !!GRAPHIC_DEFAULTS[type] || type === "monthly";
+const dayMs = 86400000;
+const dayLabel = date => date.toLocaleDateString("en-US", {
+    timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
+});
+
+// Merge overlapping bosses before looking for uncovered Eastern calendar days.
+function coverage(type, now = new Date()) {
+    const today = easternCalendarDateForInstant(now);
+    let cursor = today;
+    let end = null;
+    let gap = null;
+    for (const asset of getAssetsForType(type)) {
+        if (getGraphicPipelineState(asset, now) === "expired") continue;
+        const start = easternCalendarDateForInstant(asset.goLiveAt);
+        const finish = easternCalendarDateForInstant(asset.hideAfterAt);
+        if (!start) continue;
+        if (type === "spotlighthour") {
+            while ([5, 6, 0].includes(cursor.getUTCDay())) cursor = addCalendarDays(cursor, 1);
+        }
+        if (!gap && start > cursor) gap = cursor;
+        if (!finish) return {gap, text: "No end date", mark: "∞"};
+        if (!end || finish > end) end = finish;
+        if (finish >= cursor) cursor = addCalendarDays(finish, 1);
+    }
+    if (!end) return {text: "No coverage", mark: "🔴"};
+    const days = (end - today) / dayMs;
+    return {
+        gap, text: (gap ? "Last end" : "Through") + " " + dayLabel(end),
+        mark: days >= 14 ? "🟢" : days >= 7 ? "🟡" : "🔴"
+    };
+}
+
+function renderCoverage() {
+    document.querySelectorAll(".graphic-planner-item[data-graphic-type]").forEach(card => {
+        const type = card.dataset.graphicType;
+        const config = SLOT_CONFIG[type];
+        if (config?.mode !== "recurring") return;
+        const status = getElement("graphic-status-" + type);
+        const {gap, text, mark} = coverage(type);
+        const live = getGraphicState(type).active;
+        status.textContent = (gap ? "⚠️ " : mark + " ") + text;
+        const detail = document.createElement("small");
+        detail.textContent = gap ? "Gap from " + dayLabel(gap) : live ? "Live now" : "No live graphic";
+        status.append(detail);
+    });
+}
+
+function updateRange() {
+    const type = getElement("graphic-type").value;
+    const start = getElement("graphic-go-live-date").value;
+    const end = getElement("graphic-hide-date").value;
+    const label = value => dayLabel(new Date(value + "T00:00:00Z"));
+    getElement("gmRange").textContent = type ?
+        SLOT_CONFIG[type].label + " · " + (start ? label(start) : "Choose start") +
+        " – " + (end ? label(end) : "No end date") + " ET" : "";
+}
+
+function syncActions(type) {
+    getElement("gmNext").hidden = !hasCycle(type);
+    getElement("gmSame").hidden = !MULTI_RAID_SAME_CYCLE_TYPES.has(type);
+    getElement("gmNotice").textContent = "";
+    updateRange();
+}
+
+function installPlanner() {
+    const style = document.createElement("style");
+    style.textContent = `
+    #graphics-manager .graphics-planner-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+    #graphics-manager .gm-plan {display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;gap:6px;padding:12px;min-width:0;height:auto;cursor:pointer}
+    #graphics-manager .gm-plan h3,#graphics-manager .gm-plan .planner-status {font-size:15px;margin:0;line-height:1.35;white-space:normal}
+    .gm-plan small {display:block;font-size:13px}
+    .gm-cta {background:#142c47;color:white;font-size:14px;font-weight:700;border-radius:9px;padding:9px;text-align:center}
+    .gm-plan:focus-visible,#graphicsQueue summary:focus-visible {outline:3px solid #ee8200}
+    #graphics-editor .gm-actions {display:flex;flex-wrap:wrap;gap:8px}
+    #graphics-editor .gm-actions button {flex:1 1 190px;min-height:46px;margin:0;white-space:normal;line-height:1.3}
+    #graphics-editor .gm-actions [hidden] {display:none!important}
+    #graphics-editor #gmNext {background:#142c47;color:white}
+    #graphics-editor #gmSame {background:#156651;color:white}
+    #gmUpload {scroll-margin-top:85px}
+    #gmRange:not(:empty) {padding:10px;background:#ecf3fa;color:#152c47;font-weight:bold;border-radius:9px;margin:8px 0}
+    #gmNotice {color:#126349;font-weight:700}
+    #graphicsQueue .gm-group {background:white;color:#142c47;border:1px solid #d7e0e9;border-radius:12px;margin:8px 0;text-align:left;overflow:hidden}
+    #graphicsQueue summary {cursor:pointer;padding:14px 12px;font-weight:bold;line-height:1.4}
+    #graphicsQueue summary small {display:inline-block;margin-left:10px;font-size:13px;color:#476078}
+    .gm-row {border-top:1px solid #e0e6eb;padding:12px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+    #graphicsQueue .gm-thumb {padding:0;width:64px;height:72px;background:#edf2f6;border:none;border-radius:6px;margin:0;cursor:zoom-in}
+    #graphicsQueue .gm-thumb img {object-fit:contain;width:100%;height:100%;margin:0}
+    .gm-info {flex:1 1 145px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+    .gm-controls {display:flex;gap:6px;flex:1 1 320px;flex-wrap:wrap}
+    #graphicsQueue .gm-controls button {margin:0;padding:8px 10px;min-height:44px;width:auto;font-size:14px;background:#142c47;color:white;border-radius:8px;border:none;cursor:pointer}
+    #graphicsQueue .gm-controls .graphic-delete {background:#fff1ed;color:#952f20}
+    #gmDialog {margin:auto;padding:12px;border:none;border-radius:14px;background:white;max-width:94vw}
+    #gmDialog::backdrop {background:#08182ed9}
+    #gmDialog img {display:block;max-width:85vw;max-height:75vh;object-fit:contain}
+    #gmDialog button {display:block;margin:8px auto 0}
+    @media(max-width:600px){
+      #graphics-manager .gm-plan {display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center}
+      .gm-cta {grid-column:2;grid-row:1/3;max-width:95px}
+      #graphics-editor .gm-actions button {flex-basis:100%}
+    }`;
+    document.head.append(style);
+    document.querySelectorAll(".graphic-planner-item[data-graphic-type]").forEach(card => {
+        const type = card.dataset.graphicType;
+        if (SLOT_CONFIG[type]?.mode !== "recurring") return;
+        card.classList.add("gm-plan");
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                card.click();
+            }
+        });
+        const cta = document.createElement("span");
+        cta.className = "gm-cta";
+        cta.textContent = hasCycle(type) ? "Schedule Next" : "Set Dates";
+        card.append(cta);
+    });
+    const grid = document.querySelector("#graphics-manager .graphics-planner-grid");
+    grid.insertAdjacentHTML("beforebegin", '<p class="section-description">Days ahead · 🟢 14+ · 🟡 7–13 · 🔴 Under 7 · ⚠️ Missing dates</p>');
+    const save = getElement("saveGraphic");
+    save.parentElement.classList.add("gm-actions");
+    save.insertAdjacentHTML("afterend", `
+        <button type="button" hidden class="btn-orange" id="gmNext">Save &amp; Schedule Next</button>
+        <button type="button" hidden class="btn-orange" id="gmSame">Save &amp; Add Another This Cycle</button>`);
+    getElement("gmNext").onclick = () => saveGraphic({resume:"next"});
+    getElement("gmSame").onclick = () => saveGraphic({resume:"same"});
+    document.querySelector('label[for="graphic-image"]').insertAdjacentHTML("beforebegin",
+        '<div id="gmUpload" role="status"><div id="gmNotice"></div><div id="gmRange"></div></div>');
+    for (const id of ["graphic-go-live-date", "graphic-hide-date"]) {
+        getElement(id).addEventListener("input", updateRange);
+    }
+    document.body.insertAdjacentHTML("beforeend", '<dialog id="gmDialog" aria-label="Graphic preview"><img alt=""><button type="button" class="btn-orange">Close preview</button></dialog>');
+    const dialog = getElement("gmDialog");
+    dialog.onclick = e => { if (e.target.tagName !== "IMG") dialog.close(); };
+    dialog.onclose = () => dialog.querySelector("img").removeAttribute("src");
+}
+
 function clearGraphicEditor() {
 
     editingGraphic = null;
 
     getElement("graphic-id").value = "";
     getElement("graphic-type").value = "";
+    syncActions("");
     getElement("graphic-event-date").value = "";
     getElement("graphic-go-live-date").value = "";
     getElement("graphic-go-live-time").value = "";
@@ -1558,7 +1700,7 @@ function renderGraphicPreview(asset, containerId, emptyText) {
     `;
 }
 
-function openGraphicEditor(type, asset = null) {
+function openGraphicEditor(type, asset = null, scroll = true) {
 
     const config =
         SLOT_CONFIG[type];
@@ -1641,13 +1783,14 @@ function openGraphicEditor(type, asset = null) {
 
     getElement("graphic-image").value = "";
 
-    scrollToElement("#graphics-editor");
+    syncActions(type);
+    if (scroll) scrollToElement("#graphics-editor");
 
 }
 
 
 function openGraphicEditorForSameCycle(
-    sourceAsset
+    sourceAsset, scroll = true
 ) {
 
     if (
@@ -1676,10 +1819,7 @@ function openGraphicEditorForSameCycle(
      * creates a second Firestore record instead of
      * replacing the first one.
      */
-    openGraphicEditor(
-        type
-    );
-
+    openGraphicEditor(type, null, false);
     editingGraphic =
         null;
 
@@ -1753,7 +1893,8 @@ function openGraphicEditorForSameCycle(
      * dates/times are populated so mobile browsers reliably
      * land back at the Graphic Editor.
      */
-    requestAnimationFrame(
+    updateRange();
+    if (scroll) requestAnimationFrame(
         () => {
             scrollToElement(
                 "#graphics-editor"
@@ -1762,7 +1903,8 @@ function openGraphicEditorForSameCycle(
     );
 }
 
-async function saveGraphic({ publishNow = false } = {}) {
+async function saveGraphic({ publishNow = false, resume = "" } = {}) {
+    if (savingGraphic) return;
 
     const type =
         getElement("graphic-type").value;
@@ -1864,6 +2006,17 @@ async function saveGraphic({ publishNow = false } = {}) {
     const oldImagePath =
         editingGraphic?.imagePath || "";
 
+    if (resume === "next" && !hideAfterDate) {
+        alert("Set an end date before scheduling the next cycle.");
+        return;
+    }
+    savingGraphic = true;
+    const panels = ["graphics-editor", "graphics-manager", "graphicsQueue"].map(getElement);
+    panels.forEach(panel => panel.inert = true);
+    const saveButton = getElement(resume === "next" ? "gmNext" : resume === "same" ? "gmSame" : publishNow ? "publishGraphicNow" : "saveGraphic");
+    const oldText = saveButton.textContent;
+    saveButton.textContent = "Saving…";
+    let committed = false;
     let uploadedImage = null;
 
     try {
@@ -1954,6 +2107,7 @@ async function saveGraphic({ publishNow = false } = {}) {
             );
         }
 
+        committed = true;
         let cleanupWarning = false;
 
         if (
@@ -1980,9 +2134,21 @@ async function saveGraphic({ publishNow = false } = {}) {
             }
         }
 
-        await loadAllGraphicsData();
-
+        const refreshed = await loadAllGraphicsData();
         clearGraphicEditor();
+        if (!refreshed) {
+            alert("Graphic saved. Reload the page before scheduling another graphic.");
+            return;
+        }
+        if (resume) {
+            if (resume === "same") openGraphicEditorForSameCycle(payload, false);
+            else openGraphicEditor(type, null, false);
+            getElement("gmNotice").textContent = (resume === "same"
+                ? "Saved. Choose another image for these dates."
+                : "Saved. Choose the next image.") + (cleanupWarning ? " Old image cleanup failed." : "");
+            requestAnimationFrame(() => scrollToElement("#gmUpload"));
+            return;
+        }
 
         const successMessage =
             id
@@ -2002,7 +2168,12 @@ async function saveGraphic({ publishNow = false } = {}) {
 
     } catch (error) {
 
-        /*
+        if (committed) {
+            console.error(error);
+            alert("Graphic saved. Reload the page to refresh the planner.");
+            return;
+        }
+        /* 
          * If GitHub upload succeeded but Firestore save
          * failed, remove the newly uploaded orphan file.
          */
@@ -2030,6 +2201,10 @@ async function saveGraphic({ publishNow = false } = {}) {
             error.message ||
             "Unable to save graphic."
         );
+    } finally {
+        savingGraphic = false;
+        panels.forEach(panel => panel.inert = false);
+        if (saveButton.textContent === "Saving…") saveButton.textContent = oldText;
     }
 }
 
@@ -2709,251 +2884,70 @@ async function deleteGraphicAsset(
     }
 }
 
-function renderGraphicPipelineCard(
-    asset,
-    state
-) {
-
-    const card =
-        document.createElement(
-            "div"
-        );
-
-    card.className =
-        "admin-card scheduled-graphic-card";
-
-    const imageUrl =
-        asset.imageUrl || "";
-
-    const statusText =
-        state === "live"
-            ? "🟢 Live"
-            : "🕒 Scheduled";
-
-    const actionText =
-        state === "live"
-            ? "🗑 Delete"
-            : "🗑 Cancel";
-
+function renderGraphicPipelineCard(asset, state) {
+    const card = document.createElement("div");
+    card.className = "gm-row";
+    const label = asset.label || asset.type;
     card.innerHTML = `
-        <h3>${escapeHtml(asset.label || asset.type)}</h3>
-        <p><strong>${statusText}</strong></p>
-        ${
-            imageUrl
-                ? `
-                    <img
-                        src="${escapeHtml(imageUrl)}"
-                        alt="${escapeHtml(asset.label || "Managed graphic") }"
-                        style="display:block;max-width:100%;max-height:180px;object-fit:contain;margin:0 auto 15px;">
-                  `
-                : ""
-        }
-        <p>Go Live: ${escapeHtml(formatDateTime(asset.goLiveAt))}</p>
-        ${
-            asset.hideAfterAt
-                ? `<p>Hide After: ${escapeHtml(formatDateTime(asset.hideAfterAt))}</p>`
-                : ""
-        }
-        ${
-            asset.eventDate
-                ? `<p>Event Date: ${escapeHtml(asset.eventDate)}</p>`
-                : ""
-        }
-        <p>${escapeHtml(asset.placement || "")}</p>
-        <button class="btn-orange graphic-edit">✏ Edit</button>
-        ${
-            MULTI_RAID_SAME_CYCLE_TYPES.has(
-                asset.type
-            )
-                ? `<button class="btn-orange graphic-add-same-cycle">➕ Add Another This Cycle</button>`
-                : ""
-        }
-        ${
-            GRAPHIC_DEFAULTS[asset.type]
-                ? `<button class="btn-orange graphic-schedule-next">➕ Schedule Next</button>`
-                : ""
-        }
-        <button class="btn-orange graphic-delete">${actionText}</button>
-    `;
-
-    card
-        .querySelector(
-            ".graphic-edit"
-        )
-        .addEventListener(
-            "click",
-            () => {
-                openGraphicEditor(
-                    asset.type,
-                    asset
-                );
-            }
-        );
-
-    card
-        .querySelector(
-            ".graphic-add-same-cycle"
-        )
-        ?.addEventListener(
-            "click",
-            () => {
-                openGraphicEditorForSameCycle(
-                    asset
-                );
-            }
-        );
-
-    card
-        .querySelector(
-            ".graphic-schedule-next"
-        )
-        ?.addEventListener(
-            "click",
-            () => {
-                openGraphicEditor(
-                    asset.type
-                );
-            }
-        );
-
-    card
-        .querySelector(
-            ".graphic-delete"
-        )
-        .addEventListener(
-            "click",
-            () => {
-                deleteGraphicAsset(
-                    asset
-                );
-            }
-        );
-
+        ${asset.imageUrl ? '<button type="button" class="gm-thumb" aria-label="Enlarge graphic"><img loading="lazy" alt=""></button>' : ""}
+        <div class="gm-info">
+            <strong>${state === "live" ? "🟢 Live" : "🕒 Scheduled"}</strong><br>
+            From ${escapeHtml(formatDateTime(asset.goLiveAt))}<br>
+            ${asset.hideAfterAt ? "Until " + escapeHtml(formatDateTime(asset.hideAfterAt)) : "No end date"}
+            ${asset.eventDate ? "<br>Event " + escapeHtml(asset.eventDate) : ""}
+            <br><small>${escapeHtml(asset.originalFileName || label)}</small>
+        </div>
+        <div class="gm-controls">
+            <button type="button" class="graphic-edit">Edit</button>
+            ${MULTI_RAID_SAME_CYCLE_TYPES.has(asset.type) ? '<button type="button" class="graphic-add-same-cycle">Add Another This Cycle</button>' : ""}
+            ${hasCycle(asset.type) ? '<button type="button" class="graphic-schedule-next">Schedule Next</button>' : ""}
+            <button type="button" class="graphic-delete">${state === "live" ? "Delete" : "Cancel"}</button>
+        </div>`;
+    if (asset.imageUrl) {
+        card.querySelector("img").src = asset.imageUrl;
+        card.querySelector(".gm-thumb").onclick = () => {
+            const dialog = getElement("gmDialog");
+            const image = dialog.querySelector("img");
+            image.src = asset.imageUrl;
+            image.alt = label;
+            dialog.showModal();
+        };
+    }
+    card.querySelector(".graphic-edit").onclick = () => openGraphicEditor(asset.type, asset);
+    card.querySelector(".graphic-add-same-cycle")?.addEventListener("click", () => openGraphicEditorForSameCycle(asset));
+    card.querySelector(".graphic-schedule-next")?.addEventListener("click", () => openGraphicEditor(asset.type));
+    card.querySelector(".graphic-delete").onclick = () => deleteGraphicAsset(asset);
     return card;
 }
 
 function renderGraphicsPipeline() {
-
-    const container =
-        getElement(
-            "graphicsQueue"
-        );
-
-    const counts =
-        getElement(
-            "graphicsCounts"
-        );
-
-    const now =
-        new Date();
-
-    const live =
-        graphicAssets
-            .filter(asset =>
-                getGraphicPipelineState(
-                    asset,
-                    now
-                ) === "live"
-            )
-            .sort((a, b) =>
-                String(
-                    a.label || a.type
-                ).localeCompare(
-                    String(
-                        b.label || b.type
-                    )
-                )
-            );
-
-    const scheduled =
-        graphicAssets
-            .filter(asset =>
-                getGraphicPipelineState(
-                    asset,
-                    now
-                ) === "scheduled"
-            )
-            .sort((a, b) => {
-
-                const aDate =
-                    timestampToDate(
-                        a.goLiveAt
-                    )?.getTime() || 0;
-
-                const bDate =
-                    timestampToDate(
-                        b.goLiveAt
-                    )?.getTime() || 0;
-
-                return aDate - bDate;
-            });
-
-    counts.textContent =
-        `${live.length} live • ${scheduled.length} scheduled`;
-
-    container.innerHTML = "";
-
-    if (
-        !live.length &&
-        !scheduled.length
-    ) {
-        container.textContent =
-            "No live or scheduled graphics.";
-        return;
+    const container = getElement("graphicsQueue");
+    const expanded = new Set([...container.querySelectorAll("details[open]")].map(d => d.dataset.type));
+    container.replaceChildren();
+    const now = new Date();
+    let live = 0, scheduled = 0;
+    const types = new Set(["legendary","mega", ...Object.keys(SLOT_CONFIG), ...graphicAssets.map(a => a.type)]);
+    for (const type of types) {
+        const assets = getAssetsForType(type).filter(a => getGraphicPipelineState(a, now) !== "expired");
+        if (!assets.length) continue;
+        const active = assets.filter(a => getGraphicPipelineState(a, now) === "live").length;
+        live += active;
+        scheduled += assets.length - active;
+        const group = document.createElement("details");
+        group.className = "gm-group";
+        group.dataset.type = type;
+        group.open = expanded.has(type);
+        const title = document.createElement("summary");
+        title.textContent = SLOT_CONFIG[type]?.label || assets[0].label || type;
+        const counts = document.createElement("small");
+        counts.textContent = active + " live · " + (assets.length - active) + " scheduled";
+        title.append(counts);
+        group.append(title);
+        for (const asset of assets) group.append(renderGraphicPipelineCard(asset, getGraphicPipelineState(asset, now)));
+        container.append(group);
     }
-
-    if (live.length) {
-
-        const heading =
-            document.createElement(
-                "h3"
-            );
-
-        heading.textContent =
-            "🟢 Live Graphics";
-
-        container.appendChild(
-            heading
-        );
-
-        live.forEach(asset => {
-            container.appendChild(
-                renderGraphicPipelineCard(
-                    asset,
-                    "live"
-                )
-            );
-        });
-    }
-
-    if (scheduled.length) {
-
-        const heading =
-            document.createElement(
-                "h3"
-            );
-
-        heading.textContent =
-            "🕒 Scheduled Graphics";
-
-        if (live.length) {
-            heading.style.marginTop =
-                "28px";
-        }
-
-        container.appendChild(
-            heading
-        );
-
-        scheduled.forEach(asset => {
-            container.appendChild(
-                renderGraphicPipelineCard(
-                    asset,
-                    "scheduled"
-                )
-            );
-        });
-    }
+    getElement("graphicsCounts").textContent = live + " live · " + scheduled + " scheduled";
+    if (!live && !scheduled) container.textContent = "No live or scheduled graphics.";
 }
 
 /* ============================
@@ -3113,9 +3107,11 @@ async function loadAllGraphicsData() {
         ]);
 
         renderGraphicStatuses();
+        renderCoverage();
         renderFeaturedPositionCards();
         renderFeaturedQueue();
         renderGraphicsPipeline();
+        return true;
 
     } catch (error) {
 
@@ -3139,6 +3135,7 @@ async function loadAllGraphicsData() {
 ============================ */
 
 export async function initGraphicsManager() {
+    installPlanner();
 
     document
         .querySelectorAll(
