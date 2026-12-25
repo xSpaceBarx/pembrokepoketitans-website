@@ -1,6 +1,13 @@
 {
   "news": [
     {
+      "title": "Pokémon GO Introduces New Privacy Setting to Hide Catch Locations",
+      "link": "https://pokemongohub.net/post/news/pokemon-go-introduces-new-privacy-setting-to-hide-catch-locations/",
+      "date": "2026-12-25 08:46:06",
+      "description": "A new Pokémon GO setting lets you hide where you caught your Pokémon for eight hours at a time. Find out where to enable it and when to turn...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
       "title": "Pokémon GO Holiday Gift Timed Research Tasks and Rewards",
       "link": "https://pokemongohub.net/post/news/pokemon-go-holiday-gift-timed-research-2026/",
       "date": "2026-12-24 18:05:11",
@@ -33,13 +40,6 @@
       "link": "https://pokemongohub.net/post/meta/is-ice-beam-mega-glalie-worth-it-for-pokemon-go-pve/",
       "date": "2026-12-23 21:32:24",
       "description": "Hello Trainers! Pokémon GO’s annual Winter Holiday 2026 Event has started. The headline for raiders, along with the various costume Pokémon,...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "PokéXciting! Manila 2027",
-      "link": "https://pokemongohub.net/post/event/pokexciting-manila-2026/",
-      "date": "2026-12-23 08:19:47",
-      "description": "PokéXciting! is coming to Manila for the next stop of Pokémon’s 30th anniversary tour. The free event takes place at SM Mall of Asia from Ja...",
       "image": "assets/images/resources/gohub-placeholder.png"
     }
   ]
