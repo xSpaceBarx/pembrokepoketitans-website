@@ -1,6 +1,13 @@
 {
   "news": [
     {
+      "title": "This Week in Pokémon GO: 28 December – 3 January, 2027",
+      "link": "https://pokemongohub.net/post/news/this-week-in-pokemon-go-28-december-3-january-2027/",
+      "date": "2026-12-27 05:44:47",
+      "description": "Happy new year, Trainers! Bring in the New Year with increased odds of encountering Shiny Abra, Shiny Aipom, and Shiny Popplio. Flashback to...",
+      "image": "assets/images/resources/gohub-placeholder.png"
+    },
+    {
       "title": "Pokémon Sleep: New Moon Day (January 2027)",
       "link": "https://pokemongohub.net/post/sleep/pokemon-sleep-new-moon-day-january-2027/",
       "date": "2026-12-26 21:23:27",
@@ -33,13 +40,6 @@
       "link": "https://pokemongohub.net/post/news/pokemon-news-this-week-global-challenge-iii-dolly-noire-replica-evolution-stones-and-more/",
       "date": "2026-12-24 15:47:38",
       "description": "Happy holiday trainers! The holiday season may be in full swing, but the Pokémon news and 30th anniversary celebrations still continue on. G...",
-      "image": "assets/images/resources/gohub-placeholder.png"
-    },
-    {
-      "title": "How to Prepare for Chingling Hatch Day in Pokémon GO",
-      "link": "https://pokemongohub.net/post/guide/how-to-prepare-for-chingling-hatch-day-in-pokemon-go/",
-      "date": "2026-12-24 07:50:24",
-      "description": "Chingling Hatch Day takes place this weekend, on Saturday, December 26, from 11:00 a.m. to 5:00 p.m. local time. PokéStops will hand out far...",
       "image": "assets/images/resources/gohub-placeholder.png"
     }
   ]
